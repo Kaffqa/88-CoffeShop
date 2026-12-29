@@ -23,9 +23,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'min-h-[44px] sm:min-h-[36px] px-3 py-1.5 text-xs rounded-[4px] gap-1.5',
-  md: 'min-h-[44px] px-4 py-2 text-sm rounded-[4px] gap-2',
-  lg: 'min-h-[46px] px-5 py-2.5 text-sm sm:text-base rounded-[4px] gap-2',
+  sm: 'min-h-[44px] sm:min-h-[36px] px-3 py-1.5 text-xs rounded-lg gap-1.5',
+  md: 'min-h-[44px] px-4 py-2 text-sm rounded-[10px] gap-2',
+  lg: 'min-h-[46px] px-5 py-2.5 text-sm sm:text-base rounded-[10px] gap-2',
 };
 
 export function Button({
