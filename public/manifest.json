@@ -1,0 +1,25 @@
+{
+  "name": "88-FEFO — 88 Coffee Kota Lama Banyumas",
+  "short_name": "88-FEFO",
+  "description": "Inventaris bahan baku FEFO, pemantauan food waste, dan promo bahan kritis.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#4A2C17",
+  "background_color": "#FAF6F0",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/logo-88.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo-88.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

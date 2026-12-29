@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-coffee-dark: #4A2C17;
+  --color-caramel: #96591F;
+  --color-cream: #FAF6F0;
+  --color-surface: #FFFFFF;
+  --color-border-warm: #E8DDD0;
+  --color-ink: #2B1D14;
+  --color-ink-muted: #6E5D50;
+  --color-status-critical: #B3261E;
+  --color-status-warning: #F2B632;
+  --color-status-safe: #2E7D32;
+}
+
+:root {
+  --color-coffee-dark: #4A2C17;
+  --color-caramel: #96591F;
+  --color-cream: #FAF6F0;
+  --color-white: #FFFFFF;
+  --color-border: #E8DDD0;
+  --color-text-primary: #2B1D14;
+  --color-text-secondary: #6E5D50;
+  --color-status-critical: #B3261E;
+  --color-status-warning: #F2B632;
+  --color-status-safe: #2E7D32;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:not(:disabled),
+  a[href],
+  summary,
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="option"],
+  [role="tab"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar for tables/drawers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8CBB8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BFA98E;
+}
+
+/* Safe area padding for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
