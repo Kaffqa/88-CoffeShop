@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dokumentasi Diagram & Tabel - 88-FEFO (88 Coffee Kota Lama Banyumas)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #FFFFFF;
+      color: #1F1B18;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-header {
+      border-bottom: 2px solid #1F1B18;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .page-header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      color: #1F1B18;
+    }
+    .page-header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #555;
+    }
+    .btn-print {
+      background: #1F1B18;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #3A332E; }
+    .section {
+      margin-bottom: 42px;
+      page-break-inside: avoid;
+    }
+    .page-break { page-break-before: always; }
+    .section h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1F1B18;
+      border-left: 4px solid #4A2C17;
+      padding-left: 10px;
+    }
+    .section-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #555;
+    }
+    .diagram-box {
+      background: #FFFFFF;
+      border: 1.5px solid #D4CFC9;
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+    .diagram-box svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+      background: #FFFFFF;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: #FFFFFF;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #C9C3BC;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #F4F1EC;
+      color: #1F1B18;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #FCFBF9; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background: #F4F1EC;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #444;
+      margin-top: 8px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #1F1B18;
+      display: inline-block;
+    }
+    @media print {
+      body { padding: 0; }
+      .no-print { display: none !important; }
+      .diagram-box { border: 1px solid #999; }
+      a { text-decoration: none; color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1>Dokumentasi Diagram &amp; Tabel Sistem 88-FEFO</h1>
+        <p>UMKM 88 Coffee Kota Lama Banyumas (Jl. Mruyung, Sudagaran, Kec. Banyumas) | Background putih, siap cetak / ekspor PDF untuk laporan MPTIK</p>
+      </div>
+      <button class="btn-print no-print" onclick="window.print()">Cetak / Simpan PDF</button>
+    </div>
+
+    <!-- 1. USE CASE DIAGRAM -->
+    <section class="section">
+      <h2>1. Use Case Diagram (3 Aktor RBAC)</h2>
+      <p class="section-desc">Menunjukkan batas hak akses antara Barista (operasional harian), Kepala Barista/Supervisor (pengelola penuh), dan Owner (Read-Only).</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 980 620" width="980" height="620" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, sans-serif">
+          <!-- System Boundary -->
+          <rect x="210" y="20" width="560" height="580" rx="10" fill="#FFFFFF" stroke="#1F1B18" stroke-width="2" />
+          <text x="490" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1B18">Sistem Informasi Inventaris 88-FEFO</text>
+
+          <!-- Actor: Barista (Left Top) -->
+          <g stroke="#1F1B18" stroke-width="2" fill="none">
+            <circle cx="85" cy="175" r="18" fill="#FFFFFF" />
+            <line x1="85" y1="193" x2="85" y2="240" />
+            <line x1="58" y1="210" x2="112" y2="210" />
+            <line x1="85" y1="240" x2="62" y2="275" />
+            <line x1="85" y1="240" x2="108" y2="275" />
+          </g>
+          <text x="85" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1B18">Barista</text>
+          <text x="85" y="314" text-anchor="middle" font-size="11" fill="#555">(Shift Operasional)</text>
+
+          <!-- Actor: Owner (Left Bottom) -->
+          <g stroke="#1F1B18" stroke-width="2" fill="none">
+            <circle cx="85" cy="445" r="18" fill="#FFFFFF" />
+            <line x1="85" y1="463" x2="85" y2="510" />
+            <line x1="58" y1="480" x2="112" y2="480" />
+            <line x1="85" y1="510" x2="62" y2="545" />
+            <line x1="85" y1="510" x2="108" y2="545" />
+          </g>
+          <text x="85" y="568" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1B18">Owner</text>
+          <text x="85" y="584" text-anchor="middle" font-size="11" fill="#555">(Read-Only)</text>
+
+          <!-- Actor: Supervisor (Right Center) -->
+          <g stroke="#1F1B18" stroke-width="2" fill="none">
+            <circle cx="895" cy="285" r="18" fill="#FFFFFF" />
+            <line x1="895" y1="303" x2="895" y2="350" />
+            <line x1="868" y1="320" x2="922" y2="320" />
+            <line x1="895" y1="350" x2="872" y2="385" />
+            <line x1="895" y1="350" x2="918" y2="385" />
+          </g>
+          <text x="895" y="408" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1B18">Supervisor</text>
+          <text x="895" y="424" text-anchor="middle" font-size="11" fill="#555">(Kepala Barista)</text>
+
+          <!-- Use Cases (Ellipses) -->
+          <g font-size="11.5" font-weight="600" fill="#1F1B18" text-anchor="middle">
+            <!-- Shared -->
+            <ellipse cx="490" cy="90" rx="145" ry="22" fill="#FFFFFF" stroke="#1F1B18" stroke-width="1.5" />
+            <text x="490" y="94">UC-01: Login (Username + PIN)</text>
+
+            <!-- Barista -->
+            <ellipse cx="380" cy="150" rx="135" ry="22" fill="#F4F1EC" stroke="#4A2C17" stroke-width="1.5" />
+            <text x="380" y="154">UC-02: Input Draf Barang Masuk</text>
+
+            <ellipse cx="380" cy="205" rx="135" ry="22" fill="#F4F1EC" stroke="#4A2C17" stroke-width="1.5" />
+            <text x="380" y="209">UC-03: Pakai FEFO &amp; Tandai Dibuka</text>
+
+            <ellipse cx="380" cy="260" rx="135" ry="22" fill="#F4F1EC" stroke="#4A2C17" stroke-width="1.5" />
+            <text x="380" y="264">UC-04: Lapor Food Waste</text>
+
+            <ellipse cx="380" cy="315" rx="135" ry="22" fill="#F4F1EC" stroke="#4A2C17" stroke-width="1.5" />
+            <text x="380" y="319">UC-05: Catat Promo Terjual (+1)</text>
+
+            <!-- Supervisor -->
+            <ellipse cx="600" cy="180" rx="140" ry="22" fill="#FFFFFF" stroke="#1F1B18" stroke-width="1.5" />
+            <text x="600" y="184">UC-06: Verifikasi Barang Masuk</text>
+
+            <ellipse cx="600" cy="238" rx="140" ry="22" fill="#FFFFFF" stroke="#1F1B18" stroke-width="1.5" />
+            <text x="600" y="242">UC-07: Kelola Bahan &amp; Menu</text>
+
+            <ellipse cx="600" cy="296" rx="140" ry="22" fill="#FFFFFF" stroke="#1F1B18" stroke-width="1.5" />
+            <text x="600" y="300">UC-08: Kelola Promo Kritis</text>
+
+            <ellipse cx="600" cy="354" rx="140" ry="22" fill="#FFFFFF" stroke="#1F1B18" stroke-width="1.5" />
+            <text x="600" y="358">UC-09: Verifikasi Food Waste</text>
+
+            <ellipse cx="600" cy="412" rx="140" ry="22" fill="#FFFFFF" stroke="#1F1B18" stroke-width="1.5" />
+            <text x="600" y="416">UC-10: Stock Opname Ringan</text>
+
+            <ellipse cx="600" cy="470" rx="140" ry="22" fill="#FFFFFF" stroke="#1F1B18" stroke-width="1.5" />
+            <text x="600" y="474">UC-11: Kelola Akun Barista</text>
+
+            <!-- Owner / Shared Report -->
+            <ellipse cx="380" cy="465" rx="135" ry="22" fill="#FFFFFF" stroke="#1F1B18" stroke-width="1.5" />
+            <text x="380" y="469">UC-12: Dasbor KPI &amp; Tren</text>
+
+            <ellipse cx="380" cy="520" rx="135" ry="22" fill="#FFFFFF" stroke="#1F1B18" stroke-width="1.5" />
+            <text x="380" y="524">UC-13: Monitoring Batch &amp; Promo</text>
+
+            <ellipse cx="490" cy="570" rx="145" ry="22" fill="#F4F1EC" stroke="#4A2C17" stroke-width="1.5" />
+            <text x="490" y="574">UC-14: Ekspor Laporan PDF / Excel</text>
+          </g>
+
+          <!-- Connector Lines -->
+          <g stroke="#444" stroke-width="1.2">
+            <!-- Barista lines -->
+            <line x1="115" y1="200" x2="345" y2="92" />
+            <line x1="115" y1="210" x2="245" y2="150" />
+            <line x1="115" y1="218" x2="245" y2="205" />
+            <line x1="115" y1="226" x2="245" y2="260" />
+            <line x1="115" y1="234" x2="245" y2="315" />
+
+            <!-- Owner lines -->
+            <line x1="115" y1="455" x2="345" y2="96" stroke-dasharray="4,3" />
+            <line x1="115" y1="472" x2="245" y2="465" />
+            <line x1="115" y1="485" x2="245" y2="520" />
+            <line x1="115" y1="500" x2="345" y2="568" />
+
+            <!-- Supervisor lines -->
+            <line x1="865" y1="300" x2="635" y2="92" />
+            <line x1="865" y1="312" x2="740" y2="180" />
+            <line x1="865" y1="318" x2="740" y2="238" />
+            <line x1="865" y1="324" x2="740" y2="296" />
+            <line x1="865" y1="330" x2="740" y2="354" />
+            <line x1="865" y1="338" x2="740" y2="412" />
+            <line x1="865" y1="346" x2="740" y2="470" />
+            <line x1="865" y1="358" x2="635" y2="568" />
+          </g>
+        </svg>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:90px">Kode</th>
+            <th style="width:230px">Use Case</th>
+            <th style="width:140px">Aktor</th>
+            <th>Ringkasan Proses &amp; Aturan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>UC-01</code></td><td>Login (Direct-to-Login)</td><td>Semua Role</td><td>Verifikasi <code>username</code> + PIN/password, membuat token sesi 7 hari di tabel <code>sessions</code>, lalu mengarahkan ke halaman sesuai role.</td></tr>
+          <tr><td><code>UC-02</code></td><td>Input Draf Barang Masuk</td><td>Barista</td><td>Pilih bahan, isi harga nota (tidak mengubah master), dan input satu atau beberapa baris tanggal kedaluwarsa (<code>incomingGroupId</code>).</td></tr>
+          <tr><td><code>UC-03</code></td><td>Pakai FEFO &amp; Tandai Dibuka</td><td>Barista</td><td>Urut kedaluwarsa terdekat. <code>Tandai Dibuka</code> melakukan <em>auto-split</em> 1 kemasan (<code>BR-01</code>). Batch expired diblokir (<code>BR-03</code>).</td></tr>
+          <tr><td><code>UC-04</code></td><td>Lapor Food Waste</td><td>Barista</td><td>Pilih batch, jumlah (&le; sisa stok), kategori wajib (<code>storage</code>/<code>preparation</code>/<code>serving</code>). Stok masuk <code>reservedWasteQty</code> (<code>BR-07</code>).</td></tr>
+          <tr><td><code>UC-05</code></td><td>Catat Promo Terjual (+1)</td><td>Barista</td><td>Memotong batch kritis &amp; mencatat nilai terselamatkan. Otomatis tutup (<code>closed</code>) bila batch habis/expired (<code>BR-06</code>).</td></tr>
+          <tr><td><code>UC-06</code></td><td>Verifikasi Barang Masuk</td><td>Supervisor</td><td>3 aksi: <strong>Sahkan</strong>, <strong>Koreksi &amp; Sahkan</strong>, atau <strong>Tolak</strong> (wajib alasan). Menyimpan <em>snapshot</em> <code>unitCost</code> per batch.</td></tr>
+          <tr><td><code>UC-07</code></td><td>Kelola Bahan &amp; Menu</td><td>Supervisor</td><td>CRUD master bahan (termasuk <code>openShelfLifeDays</code> &amp; ROP) serta 4-6 referensi <strong>Menu Pendamping</strong> harga asli.</td></tr>
+          <tr><td><code>UC-08</code></td><td>Kelola Promo Kritis</td><td>Supervisor</td><td>Membuat promo untuk batch kritis H-3/H-7 dengan validasi harga promo &ge; <code>minSafePrice</code> + tombol salin draf teks promosi.</td></tr>
+          <tr><td><code>UC-09</code></td><td>Verifikasi Food Waste</td><td>Supervisor</td><td><strong>Terima</strong> (potong permanen ke mutasi <code>waste</code>) atau <strong>Tolak</strong> (wajib alasan, <em>auto-rollback</em> stok).</td></tr>
+          <tr><td><code>UC-10</code></td><td>Stock Opname Ringan</td><td>Supervisor</td><td>Input stok fisik &rarr; lihat selisih &rarr; wajib konfirmasi koreksi (<code>opname_adjustment</code>; selisih lebih buat batch baru).</td></tr>
+          <tr><td><code>UC-11</code></td><td>Kelola Akun Barista</td><td>Supervisor</td><td>Tambah akun, aktif/nonaktifkan akun (memutus sesi aktif), dan reset sandi.</td></tr>
+          <tr><td><code>UC-12</code></td><td>Dasbor KPI &amp; Tren</td><td>Owner (RO)</td><td>4 KPI terpisah (Aset Aktif, Potensi Rugi Belum Tercatat, Terselamatkan Promo, Waste) + grafik 7 hari &amp; distribusi zona.</td></tr>
+          <tr><td><code>UC-13</code></td><td>Monitoring Batch &amp; Promo</td><td>Owner (RO)</td><td>Pantau seluruh batch aktif/kritis/kedaluwarsa &amp; riwayat promo tanpa tombol ubah/hapus.</td></tr>
+          <tr><td><code>UC-14</code></td><td>Ekspor PDF / Excel</td><td>Owner, Supervisor</td><td>Filter rentang tanggal &amp; kategori, unduh laporan client-side <code>.xlsx</code> (SheetJS) dan <code>.pdf</code> (jsPDF).</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2. DFD LEVEL 0 (KONTEKS) -->
+    <section class="section page-break">
+      <h2>2. DFD Level 0 (Diagram Konteks)</h2>
+      <p class="section-desc">Menunjukkan aliran data utama antara 3 entitas eksternal dan Sistem 88-FEFO sebagai satu proses terpusat.</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 920 380" width="920" height="380" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, sans-serif">
+          <defs>
+            <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+              <path d="M0,1 L8,4.5 L0,8 Z" fill="#1F1B18" />
+            </marker>
+          </defs>
+
+          <!-- External Entity: Barista -->
+          <rect x="30" y="135" width="160" height="75" fill="#FFFFFF" stroke="#1F1B18" stroke-width="2" />
+          <text x="110" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1B18">Barista</text>
+          <text x="110" y="187" text-anchor="middle" font-size="11" fill="#555">Entitas Eksternal</text>
+
+          <!-- External Entity: Supervisor -->
+          <rect x="730" y="135" width="160" height="75" fill="#FFFFFF" stroke="#1F1B18" stroke-width="2" />
+          <text x="810" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1B18">Supervisor</text>
+          <text x="810" y="187" text-anchor="middle" font-size="11" fill="#555">Entitas Eksternal</text>
+
+          <!-- External Entity: Owner -->
+          <rect x="380" y="295" width="160" height="65" fill="#FFFFFF" stroke="#1F1B18" stroke-width="2" />
+          <text x="460" y="324" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1B18">Owner</text>
+          <text x="460" y="342" text-anchor="middle" font-size="11" fill="#555">Entitas Eksternal (RO)</text>
+
+          <!-- Central Process -->
+          <rect x="340" y="95" width="240" height="145" rx="18" fill="#F4F1EC" stroke="#4A2C17" stroke-width="2.5" />
+          <text x="460" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#4A2C17">0</text>
+          <line x1="360" y1="142" x2="560" y2="142" stroke="#4A2C17" stroke-width="1" />
+          <text x="460" y="170" text-anchor="middle" font-size="15" font-weight="800" fill="#1F1B18">Sistem Informasi</text>
+          <text x="460" y="191" text-anchor="middle" font-size="15" font-weight="800" fill="#1F1B18">Inventaris 88-FEFO</text>
+          <text x="460" y="216" text-anchor="middle" font-size="11" fill="#555">88 Coffee Kota Lama Banyumas</text>
+
+          <!-- Flows: Barista <-> System -->
+          <line x1="190" y1="150" x2="338" y2="150" stroke="#1F1B18" stroke-width="1.5" marker-end="url(#arrow)" />
+          <text x="264" y="114" text-anchor="middle" font-size="10.5" fill="#1F1B18">Login, draf masuk,</text>
+          <text x="264" y="128" text-anchor="middle" font-size="10.5" fill="#1F1B18">pakai FEFO, buka kemasan,</text>
+          <text x="264" y="142" text-anchor="middle" font-size="10.5" fill="#1F1B18">lapor waste, promo terjual</text>
+
+          <line x1="340" y1="195" x2="192" y2="195" stroke="#1F1B18" stroke-width="1.5" marker-end="url(#arrow)" />
+          <text x="264" y="213" text-anchor="middle" font-size="10.5" fill="#1F1B18">Daftar FEFO, peringatan</text>
+          <text x="264" y="227" text-anchor="middle" font-size="10.5" fill="#1F1B18">kritis/expired, status waste,</text>
+          <text x="264" y="241" text-anchor="middle" font-size="10.5" fill="#1F1B18">daftar promo aktif</text>
+
+          <!-- Flows: Supervisor <-> System -->
+          <line x1="730" y1="150" x2="582" y2="150" stroke="#1F1B18" stroke-width="1.5" marker-end="url(#arrow)" />
+          <text x="656" y="114" text-anchor="middle" font-size="10.5" fill="#1F1B18">Master bahan &amp; menu,</text>
+          <text x="656" y="128" text-anchor="middle" font-size="10.5" fill="#1F1B18">verifikasi batch/waste,</text>
+          <text x="656" y="142" text-anchor="middle" font-size="10.5" fill="#1F1B18">promo, opname, akun staf</text>
+
+          <line x1="580" y1="195" x2="728" y2="195" stroke="#1F1B18" stroke-width="1.5" marker-end="url(#arrow)" />
+          <text x="656" y="213" text-anchor="middle" font-size="10.5" fill="#1F1B18">Alarm H-3/H-7 &amp; ROP,</text>
+          <text x="656" y="227" text-anchor="middle" font-size="10.5" fill="#1F1B18">antrean verifikasi,</text>
+          <text x="656" y="241" text-anchor="middle" font-size="10.5" fill="#1F1B18">ekspor PDF/Excel</text>
+
+          <!-- Flows: System -> Owner & Owner -> System -->
+          <line x1="425" y1="295" x2="425" y2="242" stroke="#1F1B18" stroke-width="1.5" marker-end="url(#arrow)" />
+          <text x="355" y="274" text-anchor="middle" font-size="10.5" fill="#1F1B18">Login &amp; filter laporan</text>
+
+          <line x1="495" y1="240" x2="495" y2="293" stroke="#1F1B18" stroke-width="1.5" marker-end="url(#arrow)" />
+          <text x="580" y="274" text-anchor="middle" font-size="10.5" fill="#1F1B18">4 KPI, tren, monitoring, PDF/Excel</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. DFD LEVEL 1 -->
+    <section class="section page-break">
+      <h2>3. DFD Level 1 (Dekomposisi Proses Utama)</h2>
+      <p class="section-desc">Menjabarkan 6 proses inti sistem beserta aliran ke <em>data store</em> Convex.</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 1000 540" width="1000" height="540" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, sans-serif">
+          <defs>
+            <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="#1F1B18" />
+            </marker>
+          </defs>
+
+          <!-- Processes -->
+          <g fill="#FFFFFF" stroke="#4A2C17" stroke-width="1.8">
+            <rect x="40" y="40" width="210" height="72" rx="12" />
+            <rect x="395" y="40" width="210" height="72" rx="12" />
+            <rect x="750" y="40" width="210" height="72" rx="12" />
+            <rect x="40" y="235" width="210" height="72" rx="12" />
+            <rect x="395" y="235" width="210" height="72" rx="12" />
+            <rect x="750" y="235" width="210" height="72" rx="12" />
+          </g>
+
+          <g font-size="12" font-weight="700" fill="#1F1B18" text-anchor="middle">
+            <text x="145" y="68">1.0 Autentikasi &amp; Akun</text>
+            <text x="145" y="88" font-size="10.5" font-weight="400" fill="#555">Login, sesi token, RBAC staf</text>
+
+            <text x="500" y="68">2.0 Master Bahan &amp; Menu</text>
+            <text x="500" y="88" font-size="10.5" font-weight="400" fill="#555">CRUD bahan, ROP, menu pendamping</text>
+
+            <text x="855" y="68">3.0 Stok Masuk &amp; Verifikasi</text>
+            <text x="855" y="88" font-size="10.5" font-weight="400" fill="#555">Draf multi-tanggal &amp; snapshot HPP</text>
+
+            <text x="145" y="263">4.0 Pemakaian FEFO</text>
+            <text x="145" y="283" font-size="10.5" font-weight="400" fill="#555">Auto-split, peringatan, blokir expired</text>
+
+            <text x="500" y="263">5.0 Promo Kritis &amp; Waste</text>
+            <text x="500" y="283" font-size="10.5" font-weight="400" fill="#555">Bundling HPP, hold &amp; rollback waste</text>
+
+            <text x="855" y="263">6.0 Opname &amp; Laporan</text>
+            <text x="855" y="283" font-size="10.5" font-weight="400" fill="#555">Koreksi fisik, 4 KPI, PDF/Excel</text>
+          </g>
+
+          <!-- Data Stores (Bottom row, open-ended right border DFD notation) -->
+          <g transform="translate(0, 415)" font-size="11" font-weight="600" fill="#1F1B18">
+            <rect x="40" y="0" width="210" height="44" fill="#F4F1EC" stroke="#1F1B18" stroke-width="1.4" />
+            <line x1="76" y1="0" x2="76" y2="44" stroke="#1F1B18" stroke-width="1.4" />
+            <text x="58" y="26" text-anchor="middle">D1</text>
+            <text x="160" y="26" text-anchor="middle">users &amp; sessions</text>
+
+            <rect x="278" y="0" width="210" height="44" fill="#F4F1EC" stroke="#1F1B18" stroke-width="1.4" />
+            <line x1="314" y1="0" x2="314" y2="44" stroke="#1F1B18" stroke-width="1.4" />
+            <text x="296" y="26" text-anchor="middle">D2</text>
+            <text x="400" y="26" text-anchor="middle">ingredients &amp; menus</text>
+
+            <rect x="516" y="0" width="210" height="44" fill="#F4F1EC" stroke="#1F1B18" stroke-width="1.4" />
+            <line x1="552" y1="0" x2="552" y2="44" stroke="#1F1B18" stroke-width="1.4" />
+            <text x="534" y="26" text-anchor="middle">D3</text>
+            <text x="638" y="26" text-anchor="middle">batches &amp; movements</text>
+
+            <rect x="754" y="0" width="206" height="44" fill="#F4F1EC" stroke="#1F1B18" stroke-width="1.4" />
+            <line x1="790" y1="0" x2="790" y2="44" stroke="#1F1B18" stroke-width="1.4" />
+            <text x="772" y="26" text-anchor="middle">D4</text>
+            <text x="875" y="26" text-anchor="middle">promos, waste, opname</text>
+          </g>
+
+          <!-- Connections between processes & stores -->
+          <g stroke="#1F1B18" stroke-width="1.3" fill="none" marker-end="url(#arr2)">
+            <!-- Process horizontal flow -->
+            <line x1="250" y1="76" x2="393" y2="76" />
+            <line x1="605" y1="76" x2="748" y2="76" />
+            <path d="M855,112 L855,160 L145,160 L145,233" />
+            <line x1="250" y1="271" x2="393" y2="271" />
+            <line x1="605" y1="271" x2="748" y2="271" />
+
+            <!-- Down to stores -->
+            <line x1="145" y1="112" x2="145" y2="413" stroke-dasharray="4,3" />
+            <line x1="500" y1="112" x2="383" y2="413" stroke-dasharray="4,3" />
+            <line x1="820" y1="112" x2="621" y2="413" stroke-dasharray="4,3" />
+            <line x1="190" y1="307" x2="585" y2="413" stroke-dasharray="4,3" />
+            <line x1="500" y1="307" x2="825" y2="413" stroke-dasharray="4,3" />
+            <line x1="855" y1="307" x2="855" y2="413" stroke-dasharray="4,3" />
+          </g>
+
+          <g font-size="10" fill="#444" text-anchor="middle">
+            <rect x="278" y="61" width="88" height="16" fill="#FFFFFF" />
+            <text x="322" y="73">Token &amp; role</text>
+            <rect x="633" y="61" width="88" height="16" fill="#FFFFFF" />
+            <text x="677" y="73">Satuan &amp; HPP</text>
+            <rect x="445" y="148" width="110" height="16" fill="#FFFFFF" />
+            <text x="500" y="160">Batch aktif FEFO</text>
+            <rect x="272" y="256" width="102" height="16" fill="#FFFFFF" />
+            <text x="323" y="268">Status kritis/exp</text>
+            <rect x="630" y="256" width="95" height="16" fill="#FFFFFF" />
+            <text x="677" y="268">Mutasi &amp; log</text>
+          </g>
+
+          <text x="500" y="505" text-anchor="middle" font-size="11" fill="#555">Catatan: Garis putus-putus menunjukkan baca/tulis langsung ke database real-time Convex (9 tabel).</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. ERD & KAMUS DATABASE (9 TABEL CONVEX) -->
+    <section class="section page-break">
+      <h2>4. ERD (Entity Relationship Diagram) &amp; Kamus Data (9 Tabel Convex)</h2>
+      <p class="section-desc">Relasi antar 9 tabel aktual pada <code>convex/schema.ts</code>, lengkap dengan Primary Key (PK), Foreign Key (FK), kardinalitas (<code>1:N</code>), dan <em>snapshot</em> <code>unitCost</code> per batch.</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 1120 640" width="1120" height="640" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, sans-serif">
+          <style>
+            .tbl-box { fill: #FFFFFF; stroke: #1F1B18; stroke-width: 1.5; }
+            .tbl-hdr { fill: #F4F1EC; stroke: #1F1B18; stroke-width: 1.5; }
+            .tbl-title { font-size: 12px; font-weight: 700; fill: #1F1B18; text-anchor: middle; }
+            .tbl-fld { font-size: 10px; fill: #2B2520; }
+            .tbl-pk { font-size: 9.5px; font-weight: 700; fill: #4A2C17; }
+            .rel { stroke: #4A2C17; stroke-width: 1.3; fill: none; }
+            .card { font-size: 9.5px; font-weight: 700; fill: #4A2C17; }
+          </style>
+
+          <!-- RELATIONSHIP LINES (drawn first so boxes sit cleanly on top) -->
+          <!-- users -> sessions (1:N) -->
+          <line x1="230" y1="88" x2="295" y2="88" class="rel" />
+          <text x="238" y="82" class="card">1</text>
+          <text x="280" y="82" class="card">N</text>
+
+          <!-- ingredients -> batches (1:N) -->
+          <path d="M645,195 L645,218 L440,218 L440,245" class="rel" />
+          <text x="652" y="210" class="card">1</text>
+          <text x="447" y="238" class="card">N</text>
+
+          <!-- companion_menus -> promo_bundles (1:N) -->
+          <path d="M925,165 L925,212 L750,212 L750,245" class="rel" />
+          <text x="932" y="182" class="card">1</text>
+          <text x="757" y="238" class="card">N</text>
+
+          <!-- batches -> waste_logs (1:N) -->
+          <line x1="310" y1="330" x2="245" y2="330" class="rel" />
+          <text x="296" y="324" class="card">1</text>
+          <text x="253" y="324" class="card">N</text>
+
+          <!-- batches -> promo_bundles (1:N) -->
+          <line x1="570" y1="330" x2="635" y2="330" class="rel" />
+          <text x="578" y="324" class="card">1</text>
+          <text x="620" y="324" class="card">N</text>
+
+          <!-- ingredients -> stock_opnames (1:N) -->
+          <path d="M750,115 L1005,115 L1005,245" class="rel" />
+          <text x="760" y="109" class="card">1</text>
+          <text x="1012" y="238" class="card">N</text>
+
+          <!-- batches -> stock_movements (1:N) -->
+          <line x1="440" y1="425" x2="440" y2="475" class="rel" />
+          <text x="447" y="442" class="card">1</text>
+          <text x="447" y="468" class="card">N</text>
+
+          <!-- users -> waste_logs (1:N) -->
+          <path d="M125,175 L125,245" class="rel" />
+          <text x="132" y="192" class="card">1</text>
+          <text x="132" y="238" class="card">N</text>
+
+          <!-- users -> stock_movements (1:N) -->
+          <path d="M40,175 L18,175 L18,548 L340,548" class="rel" stroke-dasharray="4,3" />
+          <text x="325" y="541" class="card">N</text>
+
+          <!-- ROW 1 -->
+          <!-- users -->
+          <g transform="translate(30,25)">
+            <rect width="200" height="150" rx="6" class="tbl-box" />
+            <rect width="200" height="28" rx="6" class="tbl-hdr" />
+            <text x="100" y="18" class="tbl-title">users</text>
+            <text x="10" y="46" class="tbl-pk">PK _id</text>
+            <text x="10" y="64" class="tbl-fld">name : string</text>
+            <text x="10" y="80" class="tbl-fld">username : string (idx)</text>
+            <text x="10" y="96" class="tbl-fld">passwordHash : string</text>
+            <text x="10" y="112" class="tbl-fld">role : barista|supervisor|owner</text>
+            <text x="10" y="128" class="tbl-fld">isActive : boolean</text>
+            <text x="10" y="143" class="tbl-fld">lastLoginAt : number?</text>
+          </g>
+
+          <!-- sessions -->
+          <g transform="translate(295,25)">
+            <rect width="200" height="130" rx="6" class="tbl-box" />
+            <rect width="200" height="28" rx="6" class="tbl-hdr" />
+            <text x="100" y="18" class="tbl-title">sessions</text>
+            <text x="10" y="46" class="tbl-pk">PK _id</text>
+            <text x="10" y="64" class="tbl-fld">FK userId &rarr; users</text>
+            <text x="10" y="80" class="tbl-fld">token : string (idx)</text>
+            <text x="10" y="96" class="tbl-fld">role : string</text>
+            <text x="10" y="112" class="tbl-fld">expiresAt : number (7 hari)</text>
+          </g>
+
+          <!-- ingredients -->
+          <g transform="translate(540,25)">
+            <rect width="210" height="170" rx="6" class="tbl-box" />
+            <rect width="210" height="28" rx="6" class="tbl-hdr" />
+            <text x="105" y="18" class="tbl-title">ingredients</text>
+            <text x="10" y="46" class="tbl-pk">PK _id</text>
+            <text x="10" y="63" class="tbl-fld">name, codePrefix : string</text>
+            <text x="10" y="79" class="tbl-fld">category : minuman|snack|mkn</text>
+            <text x="10" y="95" class="tbl-fld">storageZone : dry|chiller|freezer</text>
+            <text x="10" y="111" class="tbl-fld">baseUnit, purchaseUnitName</text>
+            <text x="10" y="127" class="tbl-fld">conversionQty, unitCost : num</text>
+            <text x="10" y="143" class="tbl-fld">reorderPoint : number</text>
+            <text x="10" y="159" class="tbl-fld">openShelfLifeDays : number</text>
+          </g>
+
+          <!-- companion_menus -->
+          <g transform="translate(820,25)">
+            <rect width="210" height="140" rx="6" class="tbl-box" />
+            <rect width="210" height="28" rx="6" class="tbl-hdr" />
+            <text x="105" y="18" class="tbl-title">companion_menus</text>
+            <text x="10" y="46" class="tbl-pk">PK _id</text>
+            <text x="10" y="64" class="tbl-fld">menuName : string</text>
+            <text x="10" y="80" class="tbl-fld">category : coffee|ice|milk|snack</text>
+            <text x="10" y="96" class="tbl-fld">estimatedCost : number</text>
+            <text x="10" y="112" class="tbl-fld">sellingPrice : number</text>
+            <text x="10" y="128" class="tbl-fld">isActive : boolean</text>
+          </g>
+
+          <!-- ROW 2 -->
+          <!-- waste_logs -->
+          <g transform="translate(30,245)">
+            <rect width="215" height="175" rx="6" class="tbl-box" />
+            <rect width="215" height="28" rx="6" class="tbl-hdr" />
+            <text x="107" y="18" class="tbl-title">waste_logs</text>
+            <text x="10" y="46" class="tbl-pk">PK _id</text>
+            <text x="10" y="63" class="tbl-fld">FK batchId &rarr; batches</text>
+            <text x="10" y="79" class="tbl-fld">FK reportedBy &rarr; users</text>
+            <text x="10" y="95" class="tbl-fld">FK verifiedBy &rarr; users?</text>
+            <text x="10" y="111" class="tbl-fld">qty, lossValue : number</text>
+            <text x="10" y="127" class="tbl-fld">reasonCategory : str/prep/srv</text>
+            <text x="10" y="143" class="tbl-fld">status : pending|approved|rej</text>
+            <text x="10" y="159" class="tbl-fld">rejectionReason : string?</text>
+          </g>
+
+          <!-- batches (central) -->
+          <g transform="translate(310,245)">
+            <rect width="260" height="180" rx="6" class="tbl-box" stroke-width="2" />
+            <rect width="260" height="28" rx="6" class="tbl-hdr" />
+            <text x="130" y="18" class="tbl-title">batches (inti FEFO)</text>
+            <text x="10" y="46" class="tbl-pk">PK _id</text>
+            <text x="10" y="63" class="tbl-fld">FK ingredientId &rarr; ingredients</text>
+            <text x="10" y="79" class="tbl-fld">FK parentBatchId &rarr; batches?</text>
+            <text x="10" y="95" class="tbl-fld">batchCode, incomingGroupId?</text>
+            <text x="10" y="111" class="tbl-fld">initialQty, availableQty : num</text>
+            <text x="10" y="127" class="tbl-fld">reservedWasteQty, unitCost*</text>
+            <text x="10" y="143" class="tbl-fld">packageExpiry, openedAt?</text>
+            <text x="10" y="159" class="tbl-fld">effectiveExpiryDate, isOpened</text>
+            <text x="10" y="173" class="tbl-fld">status : pend|act|exp|depl|rej</text>
+          </g>
+
+          <!-- promo_bundles -->
+          <g transform="translate(635,245)">
+            <rect width="225" height="175" rx="6" class="tbl-box" />
+            <rect width="225" height="28" rx="6" class="tbl-hdr" />
+            <text x="112" y="18" class="tbl-title">promo_bundles</text>
+            <text x="10" y="46" class="tbl-pk">PK _id</text>
+            <text x="10" y="63" class="tbl-fld">FK criticalBatchId &rarr; batches</text>
+            <text x="10" y="79" class="tbl-fld">FK companionMenuId &rarr; menus</text>
+            <text x="10" y="95" class="tbl-fld">title, promoCopyText : string</text>
+            <text x="10" y="111" class="tbl-fld">criticalQtyPerPack : number</text>
+            <text x="10" y="127" class="tbl-fld">normalPrice, minSafePrice</text>
+            <text x="10" y="143" class="tbl-fld">promoPrice, soldCount : num</text>
+            <text x="10" y="159" class="tbl-fld">savedValueTotal, status</text>
+          </g>
+
+          <!-- stock_opnames -->
+          <g transform="translate(895,245)">
+            <rect width="205" height="175" rx="6" class="tbl-box" />
+            <rect width="205" height="28" rx="6" class="tbl-hdr" />
+            <text x="102" y="18" class="tbl-title">stock_opnames</text>
+            <text x="10" y="46" class="tbl-pk">PK _id</text>
+            <text x="10" y="63" class="tbl-fld">FK ingredientId &rarr; ingredients</text>
+            <text x="10" y="79" class="tbl-fld">FK adjustedBatchId &rarr; batches?</text>
+            <text x="10" y="95" class="tbl-fld">FK checkedBy &rarr; users</text>
+            <text x="10" y="111" class="tbl-fld">systemQty, physicalQty : num</text>
+            <text x="10" y="127" class="tbl-fld">differenceQty, differenceValue</text>
+            <text x="10" y="143" class="tbl-fld">newBatchExpiryDate?</text>
+            <text x="10" y="159" class="tbl-fld">notes, status : confirmed</text>
+          </g>
+
+          <!-- ROW 3 -->
+          <!-- stock_movements -->
+          <g transform="translate(340,475)">
+            <rect width="340" height="145" rx="6" class="tbl-box" />
+            <rect width="340" height="28" rx="6" class="tbl-hdr" />
+            <text x="170" y="18" class="tbl-title">stock_movements (audit trail)</text>
+            <text x="12" y="46" class="tbl-pk">PK _id</text>
+            <text x="12" y="64" class="tbl-fld">FK batchId &rarr; batches | FK ingredientId &rarr; ingredients</text>
+            <text x="12" y="80" class="tbl-fld">FK actorId &rarr; users</text>
+            <text x="12" y="96" class="tbl-fld">type : in|out_regular|out_promo|waste|opname_adj|split|undo</text>
+            <text x="12" y="112" class="tbl-fld">qty, unitCostSnapshot : number</text>
+            <text x="12" y="128" class="tbl-fld">notes : string? | createdAt : number</text>
+          </g>
+
+          <!-- Footnote -->
+          <text x="720" y="540" font-size="10.5" fill="#555">*unitCost pada batches adalah snapshot harga pokok</text>
+          <text x="720" y="556" font-size="10.5" fill="#555">saat verifikasi barang masuk (BR-08).</text>
+          <text x="720" y="576" font-size="10.5" fill="#555">Garis putus-putus = relasi referensi actorId.</text>
+        </svg>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:155px">Nama Tabel</th>
+            <th style="width:110px">Primary / Index</th>
+            <th>Field Utama &amp; Relasi (FK)</th>
+            <th style="width:240px">Fungsi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>users</code></td>
+            <td><code>by_username</code><br/><code>by_role</code></td>
+            <td><code>name</code>, <code>username</code>, <code>passwordHash</code>, <code>role</code>, <code>isActive</code>, <code>lastLoginAt</code></td>
+            <td>Akun login Barista, Supervisor, dan Owner.</td>
+          </tr>
+          <tr>
+            <td><code>sessions</code></td>
+            <td><code>by_token</code><br/><code>by_user</code></td>
+            <td><code>userId</code> &rarr; <code>users</code>, <code>token</code>, <code>role</code>, <code>expiresAt</code> (7 hari)</td>
+            <td>Validasi sesi &amp; RBAC ketat di sisi server.</td>
+          </tr>
+          <tr>
+            <td><code>ingredients</code></td>
+            <td><code>by_zone</code><br/><code>by_active</code></td>
+            <td><code>name</code>, <code>codePrefix</code>, <code>category</code>, <code>storageZone</code>, <code>baseUnit</code>, <code>conversionQty</code>, <code>defaultPurchasePrice</code>, <code>unitCost</code>, <code>reorderPoint</code>, <code>openShelfLifeDays</code></td>
+            <td>Master bahan baku 3 zona + masa simpan setelah dibuka.</td>
+          </tr>
+          <tr>
+            <td><code>companion_menus</code></td>
+            <td><code>by_active</code></td>
+            <td><code>menuName</code>, <code>category</code>, <code>estimatedCost</code>, <code>sellingPrice</code>, <code>isActive</code></td>
+            <td>4-6 referensi menu asli 88 Coffee untuk generator promo.</td>
+          </tr>
+          <tr>
+            <td><code>batches</code></td>
+            <td><code>by_ingredient</code><br/><code>by_status_expiry</code><br/><code>by_incomingGroup</code></td>
+            <td><code>ingredientId</code> &rarr; <code>ingredients</code>, <code>parentBatchId</code> &rarr; <code>batches</code>, <code>batchCode</code>, <code>availableQty</code>, <code>reservedWasteQty</code>, <code>unitCost</code> (snapshot), <code>effectiveExpiryDate</code>, <code>isOpened</code>, <code>status</code></td>
+            <td>Gelombang stok FEFO, multi-tanggal masuk, dan <em>auto-split</em>.</td>
+          </tr>
+          <tr>
+            <td><code>stock_movements</code></td>
+            <td><code>by_batch</code><br/><code>by_createdAt</code><br/><code>by_type</code></td>
+            <td><code>batchId</code> &rarr; <code>batches</code>, <code>ingredientId</code> &rarr; <code>ingredients</code>, <code>actorId</code> &rarr; <code>users</code>, <code>type</code> (<code>in</code>, <code>out_regular</code>, <code>out_promo</code>, <code>waste</code>, <code>opname_adjustment</code>, <code>split_in/out</code>, <code>undo</code>), <code>qty</code>, <code>unitCostSnapshot</code></td>
+            <td>Jejak audit penuh setiap perubahan stok.</td>
+          </tr>
+          <tr>
+            <td><code>promo_bundles</code></td>
+            <td><code>by_status</code><br/><code>by_ingredient</code></td>
+            <td><code>criticalBatchId</code> &rarr; <code>batches</code>, <code>companionMenuId</code> &rarr; <code>companion_menus</code>, <code>normalPrice</code>, <code>minSafePrice</code>, <code>promoPrice</code>, <code>promoCopyText</code>, <code>soldCount</code>, <code>savedValueTotal</code>, <code>status</code></td>
+            <td>Paket promo bahan kritis &amp; nilai terselamatkan.</td>
+          </tr>
+          <tr>
+            <td><code>waste_logs</code></td>
+            <td><code>by_status</code><br/><code>by_batch</code><br/><code>by_reportedBy</code></td>
+            <td><code>batchId</code> &rarr; <code>batches</code>, <code>reportedBy</code> &rarr; <code>users</code>, <code>verifiedBy</code> &rarr; <code>users</code>, <code>qty</code>, <code>lossValue</code>, <code>reasonCategory</code>, <code>status</code>, <code>rejectionReason</code></td>
+            <td>Pencatatan food waste dengan <em>pending hold</em> &amp; <em>auto-rollback</em>.</td>
+          </tr>
+          <tr>
+            <td><code>stock_opnames</code></td>
+            <td><code>by_status</code><br/><code>by_ingredient</code></td>
+            <td><code>ingredientId</code> &rarr; <code>ingredients</code>, <code>adjustedBatchId</code> &rarr; <code>batches</code>, <code>systemQty</code>, <code>physicalQty</code>, <code>differenceQty</code>, <code>differenceValue</code>, <code>newBatchExpiryDate</code>, <code>notes</code></td>
+            <td>Koreksi stok opname ringan (wajib konfirmasi Supervisor).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. USER FLOW & ATURAN BISNIS -->
+    <section class="section">
+      <h2>5. Ringkasan Aturan Bisnis (BR-01 s.d. BR-08)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:90px">Kode</th>
+            <th style="width:240px">Aturan Bisnis</th>
+            <th>Logika / Formula</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>BR-01</code></td><td>Auto-Split Kemasan Terbuka</td><td><code>effectiveExpiryDate = min(packageExpiryDate, openedAt + openShelfLifeDays)</code>. Multi-kemasan memecah 1 kemasan jadi sub-batch <code>Terbuka</code>.</td></tr>
+          <tr><td><code>BR-02</code></td><td>Prioritas FEFO &amp; Peringatan</td><td>Urut <code>effectiveExpiryDate ASC</code>. Memilih batch lebih jauh saat batch teratas masih aktif memicu dialog konfirmasi.</td></tr>
+          <tr><td><code>BR-03</code></td><td>Blokir Otomatis Kedaluwarsa</td><td>Jika <code>effectiveExpiryDate &lt; hari_ini</code>, tombol <code>Pakai</code> terkunci dan diganti pintasan <code>Ke Food Waste</code>.</td></tr>
+          <tr><td><code>BR-04</code></td><td>Pemisahan Valuasi Owner</td><td>Nilai batch kedaluwarsa dipisahkan dari <em>Valuasi Aset Aktif</em> ke <em>Potensi Kerugian Belum Tercatat</em> hingga waste disetujui.</td></tr>
+          <tr><td><code>BR-05</code></td><td>Batas Harga Minimum Promo</td><td><code>minSafePrice = (criticalQtyPerPack &times; batch.unitCost) + companionMenu.estimatedCost</code>.</td></tr>
+          <tr><td><code>BR-06</code></td><td>Auto-Close Promo Terjual</td><td>Promo otomatis <code>closed</code> jika batch kritis habis atau sudah kedaluwarsa; mendukung <em>Undo</em> cepat 5 detik.</td></tr>
+          <tr><td><code>BR-07</code></td><td>Pending Hold &amp; Auto-Rollback</td><td>Input waste menahan stok di <code>reservedWasteQty</code>. Penolakan Supervisor wajib alasan dan mengembalikan stok ke batch asal.</td></tr>
+          <tr><td><code>BR-08</code></td><td>Snapshot HPP &amp; Opname</td><td><code>unitCost</code> di-snapshot saat verifikasi barang masuk. Opname selisih kurang memotong batch FEFO terawal; selisih lebih membuat batch baru (<code>opname_adjustment</code>).</td></tr>
+        </tbody>
+      </table>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#FFFFFF"></span> Proses / Entitas Standar</span>
+        <span class="legend-item"><span class="swatch" style="background:#F4F1EC;border-color:#4A2C17"></span> Proses Utama / Data Store</span>
+        <span class="legend-item">Font: <strong>Plus Jakarta Sans</strong> | Background: <strong>#FFFFFF</strong></span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

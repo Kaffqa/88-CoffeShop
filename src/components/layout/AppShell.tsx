@@ -1,16 +1,16 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
+  BadgePercent,
   BarChart3,
+  CalendarDays,
   ClipboardCheck,
   Eye,
   FileSpreadsheet,
   LayoutDashboard,
-  ListChecks,
   LogOut,
   Package,
   ShieldCheck,
-  Tag,
   Trash2,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -26,14 +26,14 @@ interface NavItem {
 
 const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
   barista: [
-    { to: '/barista/fefo', label: 'Prioritas FEFO', shortLabel: 'FEFO', icon: ListChecks },
+    { to: '/barista/fefo', label: 'Prioritas FEFO', shortLabel: 'FEFO', icon: CalendarDays },
     { to: '/barista/waste', label: 'Food Waste', shortLabel: 'Waste', icon: Trash2 },
-    { to: '/barista/promo', label: 'Promo Aktif', shortLabel: 'Promo', icon: Tag },
+    { to: '/barista/promo', label: 'Promo Aktif', shortLabel: 'Promo', icon: BadgePercent },
   ],
   supervisor: [
     { to: '/supervisor/dashboard', label: 'Dashboard', shortLabel: 'Beranda', icon: LayoutDashboard },
     { to: '/supervisor/inventaris', label: 'Data Bahan', shortLabel: 'Bahan', icon: Package },
-    { to: '/supervisor/promo', label: 'Promo Kritis', shortLabel: 'Promo', icon: Tag },
+    { to: '/supervisor/promo', label: 'Promo Kritis', shortLabel: 'Promo', icon: BadgePercent },
     { to: '/supervisor/audit', label: 'Audit & Akun', shortLabel: 'Audit', icon: ShieldCheck },
   ],
   owner: [
@@ -75,7 +75,7 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-[#FAF6F0] text-[#2B1D14] flex flex-col lg:flex-row">
       {/* Sidebar Desktop (>=1024px) */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen bg-[#FFFFFF] border-r border-[#E8DDD0]">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen bg-[#F5EFE6] border-r border-[#E8DDD0]">
         <div className="bg-[#4A2C17] text-white px-5 py-4 flex items-center gap-3">
           <img
             src="/logo-88.jpg"
@@ -92,7 +92,7 @@ export function AppShell({
           </div>
         </div>
 
-        <nav className="flex-1 p-3 space-y-1" aria-label="Menu utama">
+        <nav className="flex-1 p-3 space-y-1.5" aria-label="Menu utama">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -101,15 +101,24 @@ export function AppShell({
                 to={item.to}
                 className={({ isActive }) =>
                   [
-                    'flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium transition-colors',
+                    'relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all',
                     isActive
-                      ? 'bg-[#4A2C17] text-white'
-                      : 'text-[#6E5D50] hover:bg-[#FAF6F0] hover:text-[#2B1D14]',
+                      ? 'bg-white text-[#2B1D14] font-semibold border border-[#E8DDD0] border-l-4 border-l-[#4A2C17] shadow-[0_2px_6px_rgba(43,29,20,0.06)]'
+                      : 'text-[#6E5D50] font-medium border border-transparent hover:bg-white/60 hover:text-[#2B1D14]',
                   ].join(' ')
                 }
               >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span>{item.label}</span>
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={[
+                        'w-[18px] h-[18px] shrink-0 transition-colors',
+                        isActive ? 'text-[#4A2C17]' : 'text-[#8C7B6E]',
+                      ].join(' ')}
+                    />
+                    <span>{item.label}</span>
+                  </>
+                )}
               </NavLink>
             );
           })}
