@@ -131,7 +131,7 @@ export function DatePicker({
         disabled={disabled}
         onClick={() => !disabled && setOpen((v) => !v)}
         className={[
-          'w-full flex items-center justify-between gap-2 text-left rounded-[10px] border bg-white transition-all cursor-pointer tabular-nums',
+          'w-full flex items-center justify-between gap-2 text-left rounded-[4px] border bg-white transition-all cursor-pointer tabular-nums',
           compact
             ? 'min-h-[44px] sm:min-h-[40px] px-3 py-1.5 text-xs sm:text-sm'
             : 'min-h-[44px] px-3.5 py-2 text-sm',

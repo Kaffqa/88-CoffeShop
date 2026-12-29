@@ -216,7 +216,7 @@ export function SupervisorAuditPage() {
         </div>
       }
     >
-      <div className="inline-flex flex-wrap bg-white border border-[#E8DDD0] rounded-xl p-1 mb-5">
+      <div className="inline-flex flex-wrap bg-white border border-[#E8DDD0] rounded-[4px] p-1 mb-5">
         {(
           [
             { key: 'waste', label: 'Verifikasi Waste' },
@@ -229,7 +229,7 @@ export function SupervisorAuditPage() {
             type="button"
             onClick={() => setTab(t.key)}
             className={[
-              'px-4 py-1.5 rounded-lg text-sm font-semibold cursor-pointer transition-colors',
+              'px-4 py-1.5 rounded-[3px] text-sm font-semibold cursor-pointer transition-colors',
               tab === t.key ? 'bg-[#4A2C17] text-white' : 'text-[#6E5D50]',
             ].join(' ')}
           >

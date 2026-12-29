@@ -270,7 +270,7 @@ export function BaristaFefoPage() {
                 type="button"
                 onClick={() => setZoneFilter(z.key)}
                 className={[
-                  'px-5 py-2.5 rounded-lg text-sm font-semibold border transition-colors whitespace-nowrap cursor-pointer',
+                  'px-5 py-2.5 rounded-[4px] text-sm font-semibold border transition-colors whitespace-nowrap cursor-pointer',
                   active
                     ? 'bg-[#4A2C17] text-white border-[#4A2C17]'
                     : 'bg-white text-[#6E5D50] border-[#E8DDD0] hover:bg-[#FAF6F0] hover:text-[#2B1D14]',

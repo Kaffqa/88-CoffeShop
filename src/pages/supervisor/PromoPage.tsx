@@ -175,12 +175,12 @@ export function SupervisorPromoPage() {
         ) : undefined
       }
     >
-      <div className="inline-flex bg-white border border-[#E8DDD0] rounded-xl p-1 mb-5">
+      <div className="inline-flex bg-white border border-[#E8DDD0] rounded-[4px] p-1 mb-5">
         <button
           type="button"
           onClick={() => setTab('promo')}
           className={[
-            'px-4 py-1.5 rounded-lg text-sm font-semibold cursor-pointer',
+            'px-4 py-1.5 rounded-[3px] text-sm font-semibold cursor-pointer',
             tab === 'promo' ? 'bg-[#4A2C17] text-white' : 'text-[#6E5D50]',
           ].join(' ')}
         >
@@ -190,7 +190,7 @@ export function SupervisorPromoPage() {
           type="button"
           onClick={() => setTab('menu')}
           className={[
-            'px-4 py-1.5 rounded-lg text-sm font-semibold cursor-pointer',
+            'px-4 py-1.5 rounded-[3px] text-sm font-semibold cursor-pointer',
             tab === 'menu' ? 'bg-[#4A2C17] text-white' : 'text-[#6E5D50]',
           ].join(' ')}
         >

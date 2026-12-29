@@ -55,12 +55,12 @@ export function OwnerMonitoringPage() {
       title="Monitoring Stok & Promo"
       subtitle="Pantau seluruh batch aktif/kedaluwarsa dan efektivitas paket promo (hanya baca)"
     >
-      <div className="inline-flex bg-white border border-[#E8DDD0] rounded-xl p-1 mb-5">
+      <div className="inline-flex bg-white border border-[#E8DDD0] rounded-[4px] p-1 mb-5">
         <button
           type="button"
           onClick={() => setTab('batch')}
           className={[
-            'px-4 py-1.5 rounded-lg text-sm font-semibold cursor-pointer',
+            'px-4 py-1.5 rounded-[3px] text-sm font-semibold cursor-pointer',
             tab === 'batch' ? 'bg-[#4A2C17] text-white' : 'text-[#6E5D50]',
           ].join(' ')}
         >
@@ -70,7 +70,7 @@ export function OwnerMonitoringPage() {
           type="button"
           onClick={() => setTab('promo')}
           className={[
-            'px-4 py-1.5 rounded-lg text-sm font-semibold cursor-pointer',
+            'px-4 py-1.5 rounded-[3px] text-sm font-semibold cursor-pointer',
             tab === 'promo' ? 'bg-[#4A2C17] text-white' : 'text-[#6E5D50]',
           ].join(' ')}
         >

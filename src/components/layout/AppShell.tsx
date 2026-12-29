@@ -101,9 +101,9 @@ export function AppShell({
                 to={item.to}
                 className={({ isActive }) =>
                   [
-                    'relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all',
+                    'relative flex items-center gap-3 px-4 py-3 rounded-[4px] text-sm transition-all',
                     isActive
-                      ? 'bg-white text-[#2B1D14] font-semibold border border-[#E8DDD0] border-l-4 border-l-[#4A2C17] shadow-[0_2px_6px_rgba(43,29,20,0.06)]'
+                      ? 'bg-white text-[#2B1D14] font-semibold border border-[#E8DDD0] border-l-[3px] border-l-[#4A2C17] shadow-[0_1px_4px_rgba(43,29,20,0.06)]'
                       : 'text-[#6E5D50] font-medium border border-transparent hover:bg-white/60 hover:text-[#2B1D14]',
                   ].join(' ')
                 }
@@ -134,7 +134,7 @@ export function AppShell({
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-semibold text-[#B3261E] hover:bg-[#B3261E]/8 transition-colors cursor-pointer"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[4px] text-sm font-semibold text-[#B3261E] hover:bg-[#B3261E]/8 transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4 shrink-0" />
             <span>Keluar</span>

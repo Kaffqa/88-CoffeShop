@@ -162,12 +162,12 @@ export function SupervisorInventarisPage() {
     >
       {/* Tabs & Zone Filter */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div className="inline-flex bg-white border border-[#E8DDD0] rounded-xl p-1 self-start">
+        <div className="inline-flex bg-white border border-[#E8DDD0] rounded-[4px] p-1 self-start">
           <button
             type="button"
             onClick={() => setTab('katalog')}
             className={[
-              'px-4 py-1.5 rounded-lg text-sm font-semibold cursor-pointer transition-colors',
+              'px-4 py-1.5 rounded-[3px] text-sm font-semibold cursor-pointer transition-colors',
               tab === 'katalog' ? 'bg-[#4A2C17] text-white' : 'text-[#6E5D50] hover:text-[#2B1D14]',
             ].join(' ')}
           >
@@ -177,7 +177,7 @@ export function SupervisorInventarisPage() {
             type="button"
             onClick={() => setTab('batch')}
             className={[
-              'px-4 py-1.5 rounded-lg text-sm font-semibold cursor-pointer transition-colors',
+              'px-4 py-1.5 rounded-[3px] text-sm font-semibold cursor-pointer transition-colors',
               tab === 'batch' ? 'bg-[#4A2C17] text-white' : 'text-[#6E5D50] hover:text-[#2B1D14]',
             ].join(' ')}
           >
@@ -192,7 +192,7 @@ export function SupervisorInventarisPage() {
               type="button"
               onClick={() => setZone(z)}
               className={[
-                'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-colors',
+                'px-4 py-2 rounded-[4px] text-xs sm:text-sm font-semibold border whitespace-nowrap cursor-pointer transition-colors',
                 zone === z
                   ? 'bg-[#96591F] text-white border-[#96591F]'
                   : 'bg-white text-[#6E5D50] border-[#E8DDD0] hover:bg-[#FAF6F0]',
